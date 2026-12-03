@@ -42,7 +42,7 @@ class IntegrationTest extends ProviderIntegrationTest
 
     protected function createProvider(ClientInterface $httpClient)
     {
-        // Download this BIN database from https://lite.ip2location.com/database/ip-country-region-city-latitude-longitude-zipcode
+        // Download IP2LOCATION-LITE-DB9.IPV6.BIN from your IP2Location LITE account: https://www.ip2location.com/register?id=lite
         return new IP2LocationBinary(__DIR__.'/fixtures/IP2LOCATION-LITE-DB9.IPV6.BIN', \IP2Location\Database::FILE_IO);
     }
 
