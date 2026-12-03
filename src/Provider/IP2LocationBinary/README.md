@@ -18,9 +18,9 @@ composer require geocoder-php/ip2location-binary-provider
 
 ### Note
 
-This provider requires a BIN database file. You can download the free database from [IP2Location LITE](https://lite.ip2location.com/) website or the commercial database from [IP2Location](https://www.ip2location.com/).
+This provider requires a BIN database file. You can download the free database from [IP2Location LITE](https://www.ip2location.com/register?id=lite) (sign up for a free download token) or the commercial database from [IP2Location](https://www.ip2location.com/). The LITE databases are licensed under CC BY-SA 4.0, and attribution to IP2Location is required.
 
-For testing, download the BIN database from [here](https://lite.ip2location.com/database/ip-country-region-city-latitude-longitude-zipcode), decompress and upload the .BIN file into `.\Tests\fixtures`.
+For testing, download the `IP2LOCATION-LITE-DB9.IPV6.BIN` database from your [IP2Location LITE](https://www.ip2location.com/register?id=lite) account, decompress and upload the .BIN file into `.\Tests\fixtures`.
 
 ### Contribute
 
