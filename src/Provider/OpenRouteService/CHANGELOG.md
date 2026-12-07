@@ -2,6 +2,12 @@
 
 The change log describes what is "Added", "Removed", "Changed" or "Fixed" between each release.
 
+## Unreleased
+
+### Fixed
+
+- Use `https://api.heigit.org/pelias/v1`: openrouteservice removed `api.openrouteservice.org` on 2026-11-24, and requests to it now return `410 Gone`
+
 ## 1.4.0
 
 ### Added
