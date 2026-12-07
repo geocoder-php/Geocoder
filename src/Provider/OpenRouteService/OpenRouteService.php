@@ -22,7 +22,7 @@ use Psr\Http\Client\ClientInterface;
 
 final class OpenRouteService extends Pelias implements Provider
 {
-    public const API_URL = 'https://api.openrouteservice.org/geocode';
+    public const API_URL = 'https://api.heigit.org/pelias';
 
     public const API_VERSION = 1;
 
@@ -43,16 +43,6 @@ final class OpenRouteService extends Pelias implements Provider
 
         $this->apiKey = $apiKey;
         parent::__construct($client, self::API_URL, self::API_VERSION);
-
-        /*
-         * Openrouteservice does not use /v1 in first version, but plan to add
-         *  /v2 in next version.
-         *
-         * @see https://ask.openrouteservice.org/t/pelias-version-in-api-url/1021
-         */
-        if (self::API_VERSION === 1) {
-            $this->root = self::API_URL;
-        }
     }
 
     public function geocodeQuery(GeocodeQuery $query): Collection
