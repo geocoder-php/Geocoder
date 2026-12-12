@@ -73,6 +73,7 @@ Framework      | Package   | Stats
 
 We have a small cookbook where you can find examples on common use cases:
 
+* [Creating a custom provider](/docs/cookbook/custom-provider.md)
 * [Caching responses](/docs/cookbook/cache.md)
 * [Configuring the HTTP client](/docs/cookbook/http-client.md)
 * [Rate limiting API requests](/docs/cookbook/rate-limiting.md)
