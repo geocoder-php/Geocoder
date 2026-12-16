@@ -99,6 +99,7 @@ jobs:
           - { folder: GraphHopper, repository: graphhopper-provider }
           - { folder: Here, repository: here-provider }
           - { folder: HostIp, repository: host-ip-provider }
+          - { folder: InternetData, repository: internetdata-provider }
           - { folder: IP2Location, repository: ip2location-provider }
           - { folder: IP2LocationBinary, repository: ip2location-binary-provider }
           - { folder: IpInfo, repository: ip-info-provider }

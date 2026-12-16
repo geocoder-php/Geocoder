@@ -32,6 +32,7 @@ jobs:
           - GraphHopper
           - Here
           - HostIp
+          - InternetData
           - IP2Location
           # - IP2LocationBinary
           - IpInfo
