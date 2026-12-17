@@ -22,6 +22,8 @@ This provider requires IP2Location™ [IP Geolocation Web Service](https://www.i
 
 Please note that this provider is querying IP2Location Web Service **WS9** package and each query will cost **4 credits**.
 
+The IP2Location provider uses the older IP2Location web service at `api.ip2location.com`, which needs a paid web service key. The IP2Location.io provider uses the IP2Location.io API at `api.ip2location.io`, which works without a key for up to 1,000 lookups a day, and a free API key raises that to 50,000 lookups a month. The IP2Location Binary provider reads a local IP2Location BIN database file instead of calling a web service.
+
 ### Contribute
 
 Contributions are very welcome! Send a pull request to the [main repository](https://github.com/geocoder-php/Geocoder) or 
