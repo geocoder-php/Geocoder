@@ -23,6 +23,12 @@ For instance:
 - Geocode Earth ([Website](https://geocode.earth/) & [Provider](https://github.com/geocoder-php/geocode-earth-provider))
 - OpenRouteService ([Website](https://openrouteservice.org/) & [Provider](https://github.com/geocoder-php/openrouteservice-provider))
 
+A server that answers in the Pelias format and needs no API key works with this provider directly, for example [GridPin](https://gridpin.dev/geocoding-server), an open-source offline geocoder that serves one country from a single file:
+
+```php
+$provider = new \Geocoder\Provider\Pelias\Pelias($httpClient, 'http://localhost:8080/pelias');
+```
+
 ## Install
 
 ```bash
