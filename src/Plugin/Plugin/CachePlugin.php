@@ -16,6 +16,7 @@ use Geocoder\Model\Coordinates;
 use Geocoder\Plugin\Plugin;
 use Geocoder\Query\Query;
 use Geocoder\Query\ReverseQuery;
+use Http\Promise\Promise;
 use Psr\SimpleCache\CacheInterface;
 
 /**
@@ -57,6 +58,10 @@ class CachePlugin implements Plugin
         }
 
         $result = $next($query);
+        if ($result instanceof Promise && Promise::REJECTED === $result->getState()) {
+            return $result;
+        }
+
         $this->cache->set($cacheKey, $result, $this->lifetime);
 
         return $result;

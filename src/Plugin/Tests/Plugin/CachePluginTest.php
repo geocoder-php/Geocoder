@@ -13,8 +13,12 @@ declare(strict_types=1);
 namespace Geocoder\Plugin\Tests\Plugin;
 
 use Cache\Adapter\Void\VoidCachePool;
+use Geocoder\Exception\QuotaExceeded;
+use Geocoder\Model\AddressCollection;
 use Geocoder\Model\Coordinates;
 use Geocoder\Plugin\Plugin\CachePlugin;
+use Geocoder\Plugin\Promise\GeocoderFulfilledPromise;
+use Geocoder\Plugin\Promise\GeocoderRejectedPromise;
 use Geocoder\Query\GeocodeQuery;
 use Geocoder\Query\Query;
 use Geocoder\Query\ReverseQuery;
@@ -47,6 +51,47 @@ class CachePluginTest extends TestCase
 
         $plugin = new CachePlugin($cache, $ttl);
         $this->assertEquals('result', $plugin->handleQuery($query, $next, $first));
+    }
+
+    public function testFulfilledPromiseIsCached(): void
+    {
+        $promise = new GeocoderFulfilledPromise(new AddressCollection());
+        $cache = $this->createPartialMock(VoidCachePool::class, ['get', 'set']);
+
+        $cache->expects($this->once())->method('get')->willReturn(null);
+        $cache->expects($this->once())
+            ->method('set')
+            ->with($this->anything(), $promise)
+            ->willReturn(true);
+
+        $first = function (Query $query) {
+            $this->fail('Plugin should not restart the chain');
+        };
+        $next = function (Query $query) use ($promise) {
+            return $promise;
+        };
+
+        $plugin = new CachePlugin($cache);
+        $this->assertSame($promise, $plugin->handleQuery(GeocodeQuery::create('foo'), $next, $first));
+    }
+
+    public function testRejectedPromiseIsNotCached(): void
+    {
+        $promise = new GeocoderRejectedPromise(new QuotaExceeded());
+        $cache = $this->createPartialMock(VoidCachePool::class, ['get', 'set']);
+
+        $cache->expects($this->once())->method('get')->willReturn(null);
+        $cache->expects($this->never())->method('set');
+
+        $first = function (Query $query) {
+            $this->fail('Plugin should not restart the chain');
+        };
+        $next = function (Query $query) use ($promise) {
+            return $promise;
+        };
+
+        $plugin = new CachePlugin($cache);
+        $this->assertSame($promise, $plugin->handleQuery(GeocodeQuery::create('foo'), $next, $first));
     }
 
     public function getQueryProvider(): \Generator
